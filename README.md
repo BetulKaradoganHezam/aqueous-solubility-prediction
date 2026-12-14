@@ -34,6 +34,7 @@ logS covers more than 15 log units, from -13.2 to +2.1. The standard deviation o
 compound, your RMSE is about that value.
 
 The distribution has a long left tail and a small bump near logS -7. Those are pigments and environmental chemicals, which come from the materials-science datasets that were merged into AqSolDB.
+![Distribution of logS](figures/solubility_distribution.png)
 
 There are no duplicate SMILES in the TDC version, so I did not have to decide how to merge repeated measurements. When I canonicalised every SMILES with RDKit, the output matched the strings already in the file. That confirms the standardisation the authors describe in their paper.
 
@@ -57,6 +58,7 @@ I could have kept the salts and used only the largest fragment. That keeps more 
 I used nine descriptors. I picked each one because it has a known physical link to solubility: lipophilicity (logP), size (MolWt, HeavyAtomCount), polarity and hydrogen bonding (TPSA, HBD, HBA), and three proxies for how well a molecule packs in a crystal (aromatic rings, rotatable bonds, FractionCSP3).
 
 logP has the strongest correlation with logS (-0.77) and carries 73% of the feature importance in the random forest.
+![logP vs logS](figures/logp_vs_logs.png)
 
 TPSA surprised me. Its correlation is only +0.09, although polar surface should help solubility. The reason is that TPSA also grows with molecular size, and size pushes solubility down. The two effects cancel. When I divided by molecular weight, the correlation went up to +0.50. HBD/HeavyAtomCount behaved the same way: +0.21 became +0.44.
 
@@ -207,7 +209,7 @@ I used AI assistance while writing the code and organising this project. The cur
 - Sorkun, M.C., Khetan, A., Er, S. AqSolDB, a curated reference set of
   aqueous solubility and 2D descriptors for a diverse set of compounds.
   *Scientific Data* 6, 143 (2019).
-- Llinas, A. et al. Will we ever be able to accurately predict solubility?
+- Llompart, P. et al. Will we ever be able to accurately predict solubility?
   *Scientific Data* 11, 303 (2024).
 - Huang, K. et al. Therapeutics Data Commons: Machine Learning Datasets
   and Tasks for Drug Discovery and Development. *NeurIPS Datasets and
